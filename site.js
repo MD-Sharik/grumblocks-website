@@ -9,10 +9,10 @@ new IntersectionObserver(e=>{const on=e.at(-1).isIntersecting;if(on&&!id){last=p
 // Keeps a canvas sharp at any size and returns its CSS size.
 function fit(c){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return[g,r.width,r.height]}
 // The gang: eyes follow the pointer, and a tap squashes them.
-const EYES={1:[[92,112,10,13],[164,112,10,13]],2:[[88,106,15,15],[164,110,11,13]],3:[[128,102,23,23]],4:[[88,112,12,14],[168,112,12,14]],5:[[84,106,10,14],[172,106,10,14]],6:[[94,106,13,15],[162,106,13,15]],7:[[70,120,8,11],[128,94,11,14],[186,120,8,11]],8:[[90,112,10,15],[166,112,10,15]]};
+const EYES={1:[[92,112,7,16],[164,112,7,16]],2:[[88,106,9,21],[164,110,6,18]],3:[[128,102,15,31]],4:[[88,112,8,18],[168,112,8,18]],5:[[84,106,6,18],[172,106,6,18]],6:[[94,106,8,20],[162,106,8,20]],7:[[70,120,4,15],[128,94,6,19],[186,120,4,15]],8:[[90,112,7,18],[166,112,7,18]]};
 const P=(x,o)=>(x+o)/288*100,gang=$('.gang'),chums=[];
 for(const k of[7,1,4,2,6,3,8,5]){const b=document.createElement('button');b.className='chum';b.setAttribute('aria-label','Poke this Grumblock');const L=(n,c)=>`<img class="${c}" src="img/c-${n}.webp" alt="">`;
-b.innerHTML=L('b'+k,'b')+L('w'+k,'w')+EYES[k].map(e=>`<img class="p" src="img/c-pupil.webp" alt="" style="width:${e[3]*2.2/2.88}%">`).join('')+(k==3||k==5?'':L('o'+k,'o'))+L('m'+k,'m');
+b.innerHTML=L('b'+k,'b')+L('w'+k,'w')+EYES[k].map(e=>`<img class="p" src="img/c-p${k}.webp" alt="" style="width:${e[3]*2.2/2.88}%">`).join('')+L('o'+k,'o')+L('m'+k,'m');
 const m=$('.m',b);b.onclick=()=>{b.classList.remove('hit');b.offsetWidth;b.classList.add('hit');m.src='img/c-'+pick(['yay','ooh','eek'])+'.webp';clearTimeout(b.z);b.z=setTimeout(()=>m.src=`img/c-m${k}.webp`,1100)};gang.append(b);chums.push({b,e:EYES[k],p:$$('.p',b),x:0,y:0})}
 let mx=innerWidth/2,my=innerHeight*.2;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});addEventListener('pointerdown',e=>{mx=e.clientX;my=e.clientY},{passive:true});
 loop(gang,(dt)=>chums.forEach(c=>{const r=c.b.getBoundingClientRect(),dx=mx-r.left-r.width/2,dy=my-r.top-r.height*.45,d=Math.hypot(dx,dy)||1,f=Math.min(1,d/90)/d;c.x+=(dx*f-c.x)*Math.min(1,dt*12);c.y+=(dy*f-c.y)*Math.min(1,dt*12);c.e.forEach((e,i)=>{c.p[i].style.left=P(e[0]+c.x*e[2],16)+'%';c.p[i].style.top=P(e[1]+c.y*e[2],26)+'%'})}));
